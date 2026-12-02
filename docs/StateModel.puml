@@ -1,0 +1,19 @@
+@startuml
+
+state NoEnrollment
+state WaitingForAvailability
+state AvailabilityReceived
+state EnrollmentInWaitingQueue
+state Enrolled
+state EnrollmentCancelled
+
+NoEnrollment -down-> WaitingForAvailability
+WaitingForAvailability -down-> EnrollmentInWaitingQueue
+WaitingForAvailability -down-> AvailabilityReceived
+AvailabilityReceived -down-> Enrolled
+
+WaitingForAvailability -down-> EnrollmentCancelled
+AvailabilityReceived -down-> EnrollmentCancelled
+EnrollmentInWaitingQueue -down-> EnrollmentCancelled
+EnrollmentInWaitingQueue -down-> AvailabilityReceived
+@enduml
