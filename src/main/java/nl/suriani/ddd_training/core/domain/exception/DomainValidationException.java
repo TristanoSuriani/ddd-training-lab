@@ -1,0 +1,7 @@
+package nl.suriani.ddd_training.core.domain.exception;
+
+public class DomainValidationException extends RuntimeException {
+    public DomainValidationException(String message) {
+        super(message);
+    }
+}
