@@ -5,12 +5,13 @@ import nl.suriani.ddd_training.core.domain.exception.CannotChangeState;
 import java.time.LocalDateTime;
 import java.util.Optional;
 
-public record Enrollment(EnrollmentId enrollmentId, Student student, EnrollmentStatus status,
+public record Enrollment(EnrollmentId enrollmentId, CourseId courseId, Student student, EnrollmentStatus status,
                          Optional<Availability> availability, Optional<LocalDateTime> cancellationDate,
                          Optional<LocalDateTime> enrollmentDate) {
 
     public Enrollment {
         Guards.notNull(enrollmentId, "Enrollment ID");
+        Guards.notNull(courseId, "Course ID");
         Guards.notNull(student, "Student");
         Guards.notNull(status, "Enrollment status");
         Guards.notNull(availability, "Availability");
@@ -51,7 +52,7 @@ public record Enrollment(EnrollmentId enrollmentId, Student student, EnrollmentS
             throw new CannotChangeState("Only enrollments in WAITING_FOR_AVAILABILITY status can be updated to AVAILABILITY_RECEIVED");
         }
 
-        return new Enrollment(enrollmentId, student, EnrollmentStatus.AVAILABILITY_RECEIVED,
+        return new Enrollment(enrollmentId, courseId, student, EnrollmentStatus.AVAILABILITY_RECEIVED,
                 Optional.of(availability), Optional.empty(), Optional.empty());
     }
 
@@ -60,7 +61,7 @@ public record Enrollment(EnrollmentId enrollmentId, Student student, EnrollmentS
             throw new CannotChangeState("Only enrollments in AVAILABILITY_RECEIVED status can be updated to ENROLLMENT_IN_WAITING_QUEUE");
         }
 
-        return new Enrollment(enrollmentId, student, EnrollmentStatus.ENROLLMENT_IN_WAITING_QUEUE,
+        return new Enrollment(enrollmentId, courseId, student, EnrollmentStatus.ENROLLMENT_IN_WAITING_QUEUE,
                 availability, Optional.empty(), Optional.empty());
     }
 
@@ -69,7 +70,7 @@ public record Enrollment(EnrollmentId enrollmentId, Student student, EnrollmentS
             throw new CannotChangeState("Only enrollments in ENROLLMENT_IN_WAITING_QUEUE status can be updated to ENROLLED");
         }
 
-        return new Enrollment(enrollmentId, student, EnrollmentStatus.ENROLLED,
+        return new Enrollment(enrollmentId, courseId, student, EnrollmentStatus.ENROLLED,
                 availability, Optional.empty(), Optional.of(enrollmentDate));
     }
 
@@ -80,7 +81,7 @@ public record Enrollment(EnrollmentId enrollmentId, Student student, EnrollmentS
             throw new CannotChangeState("Only enrollments in ENROLLMENT_IN_WAITING_QUEUE status can be updated to ENROLLMENT_CANCELLED");
         }
 
-        return new Enrollment(enrollmentId, student, EnrollmentStatus.ENROLLMENT_CANCELLED,
+        return new Enrollment(enrollmentId, courseId, student, EnrollmentStatus.ENROLLMENT_CANCELLED,
                 availability, Optional.of(cancellationDate), Optional.empty());
     }
 
