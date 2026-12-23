@@ -1,0 +1,19 @@
+@startuml
+
+state NoApplicationYet
+state ApplicationReceived
+state Cancelled
+state InWaitingList
+state WaitingForAvailabilities
+state WaitingForEnrollmentConfirmation
+state Enrolled
+
+NoApplicationYet -down-> ApplicationReceived : <application submitted>
+ApplicationReceived -down-> Cancelled : <application cancelled>
+ApplicationReceived -down-> InWaitingList : <put in waiting list>
+ApplicationReceived -down-> WaitingForAvailabilities : <accepted>
+InWaitingList -down-> WaitingForAvailabilities : <accepted from waiting list>
+InWaitingList -down-> Cancelled : <cancelled by applicant>
+WaitingForAvailabilities -down-> WaitingForEnrollmentConfirmation : <student enrolled>
+WaitingForEnrollmentConfirmation -down-> Enrolled : <student enrolled>
+@enduml
